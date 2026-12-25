@@ -48,9 +48,15 @@ window.PYQ = { version, subject, class, chapters: [{n, t, unit, unitName, unitMa
 - Past papers: a fifth mode, built from `sources` (a paper = year + exam + QP code). Pick a year and exam, then a set. The whole paper is used in board order, ignoring "questions per test". Attempts get `mode: "paper"` and `paper: {year, exam, code}`. Paper tests update `wrong` and `correctStreak` but never `seen`. Papers missing a question show "N in the paper, M left out" (set `paperSize` per subject in `config.js`).
 - Bookmarks: `pyq/{email}/state/bookmarks` = `{ids: {qid: ms}, updatedAt}`. Student toggles on the test and result screens; the parent sees them read-only on Progress. Needs its own `match /pyq/{email}/state/bookmarks` rule in `..\study-desk\firestore.rules` (the rules there are per document, not a wildcard); student read/write, parent read.
 
+## Written tests (`evaluations.js`)
+- `window.PYQ_EVALS.tests`: holiday written tests marked from photos of her answer sheets (marked in a separate Claude chat). Each test: `{id, student, subject, title, chapters, date, score, total, testPdf, keyPdf, pages:[jpg], questions:[{q, section, marks, max, note}], revise:[...]}`. Marks in 0.5 steps, plain text (no KaTeX).
+- Marked answer-sheet photos: `evaluations/<id>/page<n>.jpg` (public on GitHub Pages; owner agreed). PDFs: `holiday-tests/`.
+- **Written** tab (student and parent, read-only) appears only when the student on screen has entries; `renderWritten()` in `index.html`. Loaded as `evaluations.js?v=<date>`: bump the date when the file changes.
+
 ## Users and roles
 - Student: `dharshiniworld@gmail.com` (Dharshini). Parent (read-only): `swamiworld@gmail.com`. Keep these in `config.js` (`students`, `parentEmails`), lowercase. Any other Google account is signed out with a message.
 - Google sign-in exactly as in study-desk (`signInWithPopup`, falling back to `signInWithRedirect`).
+- In-app browsers (Teams, WhatsApp, Instagram, Android WebView) break Google sign-in popups. The login screen detects them (`IN_APP` in `index.html`) and shows "Open this page in your browser" with a Copy link button.
 - **Demo mode**: if `firebase.apiKey` starts with `PASTE`, skip Firebase, act as the student and use `localStorage` (prefix `board-pyq-v1:`). Use this for local testing.
 
 ## Firebase

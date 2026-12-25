@@ -146,6 +146,16 @@ button{cursor:pointer}
 .tbl th{text-align:left;color:var(--muted);font-weight:700;padding:.3rem .4rem;border-bottom:1.5px solid var(--line)}
 .tbl td{padding:.45rem .4rem;border-bottom:1px solid var(--line);vertical-align:top}
 .tblwrap{overflow-x:auto}
+/* written tests */
+.evcard{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;margin-bottom:.75rem}
+.evscore{font-family:"Bricolage Grotesque",sans-serif;font-size:1.6rem;font-weight:700}
+.evlinks{display:flex;gap:.5rem;flex-wrap:wrap;margin:.75rem 0}
+.evlinks a{text-decoration:none}
+.evrev{margin:.25rem 0 0;padding-left:1.2rem}
+.evrev li{margin:.3rem 0}
+.evpages{display:grid;gap:.75rem;margin-top:.5rem}
+.evpages a{display:block;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.evpages img{display:block;width:100%;height:auto}
 .att{display:grid;grid-template-columns:1fr auto;gap:.5rem;align-items:center;width:100%;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:.65rem .8rem;margin-bottom:.5rem}
 .att b{font-size:1.1rem}
 .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:.6rem}
@@ -204,6 +214,7 @@ code{font:500 .92em ui-monospace,SFMono-Regular,Consolas,Menlo,monospace;backgro
 <script src="questions_physics.js"></script>
 <script src="questions_chemistry.js"></script>
 <script src="questions_cs.js"></script>
+<script src="evaluations.js?v=2026-12-25"></script>
 </head>
 <body>
 <div class="wrap" id="app" aria-live="polite"><p class="sub">Loading…</p></div>
@@ -381,7 +392,7 @@ let roster=null, makeStore=null, kids=[], isAdmin=false, myEmail="";   // kids: 
 let settings=null, stats=null, attempts=[], bookmarks={ids:{},updatedAt:0};
 let homePaper=null;            // year+exam chosen on the Past papers picker: {year, exam}
 let homeMode="chapter";        // what the Practice tab is set to: chapter | wrong | bookmark | both
-let view={tab:"home"};         // tab: home | progress | awards | test | result
+let view={tab:"home"};         // tab: home | progress | awards | written | test | result
 let test=null, tick=null, saveErr="", notice="";
 const blankStats = () => ({seen:{}, wrong:{}, correctStreak:{}, updatedAt:0});
 const studentName = () => (kids.find(x=>x.email===currentStudent)||{name:"Student"}).name;
@@ -457,6 +468,7 @@ function renderNav(){
   const host=document.getElementById("navhost");
   if(view.tab==="test"){ host.innerHTML=""; return; }
   const tabs = role==="parent" ? [["progress","Progress"],["awards","Awards"],["family",isAdmin?"Families":"My children"]] : [["home","Practice"],["progress","Progress"],["awards","My awards"]];
+  if(myEvals().length) tabs.splice(role==="parent"?2:3, 0, ["written","Written"]);
   const cur = view.tab==="result" ? (view.from||"progress") : view.tab;
   host.innerHTML = `<nav class="tabs"><div class="in">${tabs.map(([k,l])=>`<button data-tab="${k}" ${cur===k?'aria-current="page"':""}>${l}</button>`).join("")}</div></nav>`;
   host.querySelectorAll("button").forEach(b=>b.onclick=()=>{ go(b.dataset.tab); });
@@ -464,11 +476,13 @@ function renderNav(){
 function go(tab, extra){ view = Object.assign({tab}, extra||{}); render(); window.scrollTo(0,0); }
 function render(){
   if(role==="parent" && (view.tab==="home" || (!currentStudent && view.tab!=="family"))) view={tab:currentStudent?"progress":"family"};
+  if(view.tab==="written" && !myEvals().length) view={tab:role==="parent"?"progress":"home"};   // e.g. parent switched to a child with no written tests
   setWide(view.tab==="test");
   if(view.tab==="test") renderTest();
   else if(view.tab==="result") renderResult();
   else if(view.tab==="progress") renderProgress();
   else if(view.tab==="awards") renderAwards();
+  else if(view.tab==="written") renderWritten();
   else if(view.tab==="family") renderFamily();
   else renderHome();
   renderNav(); bindHeader();
@@ -777,6 +791,42 @@ function renderAwards(){
       return `<button class="badge" data-a="${i}" style="font:inherit;color:inherit;cursor:pointer"><span aria-hidden="true">${aw.icon}</span><b>${esc(aw.name)}</b><small>${a.score}/${a.total} · ${esc((SUBJECTS.length>1?subjectName(attemptSubject(a))+" ":"")+attemptShort(a))}</small><small>${fmtDate(a.startedAt)}</small><small>${fmtTime(a.startedAt)} – ${a.finishedAt?fmtTime(a.finishedAt):""}</small></button>`; }).join("")}</div>`
     : `<p class="panel">Finish a test to earn your first award.</p>`);
   app.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>go("result",{attempt:attempts[+b.dataset.a], from:"awards"}));
+}
+
+/* ================= written tests (marked answer sheets, from evaluations.js) ================= */
+// Static data: window.PYQ_EVALS.tests, filtered to the student on screen. Read-only for everyone.
+function myEvals(){
+  const all = (window.PYQ_EVALS && window.PYQ_EVALS.tests) || [];
+  const who = (currentStudent||"").toLowerCase();
+  return all.filter(t => (t.student||"").toLowerCase()===who).sort((a,b)=> (b.date||"").localeCompare(a.date||"") || String(b.id).localeCompare(String(a.id)));
+}
+const half = n => { const w=Math.floor(n), h=n-w>=0.25&&n-w<0.75; return (w||!h ? String(w) : "") + (h?"½":""); };
+const evDate = d => d ? fmtDate(new Date(d+"T12:00:00").getTime()) : "";
+function renderWritten(){
+  const list = myEvals();
+  const t = view.ev ? list.find(x=>x.id===view.ev) : null;
+  if(!t){
+    app.innerHTML = headerHtml("Written tests", `${list.length} marked`) +
+      (list.length ? list.map(x=>{ const pct=Math.round(100*x.score/x.total);
+        return `<button class="panel evcard" data-ev="${esc(x.id)}"><div class="row" style="justify-content:space-between;align-items:baseline;gap:.5rem;display:flex;flex-wrap:wrap"><b>${esc(x.title)} · ${esc(subjectName(x.subject))}</b><span class="evscore">${half(x.score)} / ${x.total}</span></div>
+          <p class="sub" style="margin:.25rem 0 0">${esc(x.chapters||"")}</p><p class="sub" style="margin:.25rem 0 0">${esc(evDate(x.date))} · ${pct}%</p></button>`; }).join("")
+        : `<p class="panel">No written tests marked yet.</p>`);
+    app.querySelectorAll("[data-ev]").forEach(b=>b.onclick=()=>go("written",{ev:b.dataset.ev}));
+    return;
+  }
+  const pct=Math.round(100*t.score/t.total);
+  app.innerHTML = headerHtml(`${t.title} · ${subjectName(t.subject)}`, `${evDate(t.date)} · ${t.chapters||""}`) + `
+    <p><button class="btn ghost small" id="evback">← All written tests</button></p>
+    <div class="panel"><span class="evscore">${half(t.score)} / ${t.total}</span> <span class="pill ${pct>=60?"ok":"bad"}">${pct}%</span>
+      <div class="evlinks">${t.testPdf?`<a class="btn ghost small" href="${esc(t.testPdf)}" target="_blank" rel="noopener">Question paper</a>`:""}${t.keyPdf?`<a class="btn ghost small" href="${esc(t.keyPdf)}" target="_blank" rel="noopener">Answer key</a>`:""}</div></div>
+    <h2 style="margin:1.25rem 0 .5rem">Marks by question</h2>
+    <div class="panel tblwrap"><table class="tbl"><thead><tr><th>Q</th><th>Marks</th><th>What happened</th></tr></thead><tbody>
+      ${(t.questions||[]).map(q=>`<tr><td><b>${esc(q.q)}</b><br><span class="sub">Sec ${esc(q.section||"")}</span></td><td style="white-space:nowrap"><span class="pill ${q.marks>=q.max?"ok":"bad"}">${half(q.marks)} / ${half(q.max)}</span></td><td>${esc(q.note||"")}</td></tr>`).join("")}
+    </tbody></table></div>
+    ${(t.revise||[]).length?`<h2 style="margin:1.25rem 0 .5rem">What to revise</h2><div class="panel"><ol class="evrev">${t.revise.map(r=>`<li>${esc(r)}</li>`).join("")}</ol></div>`:""}
+    ${(t.pages||[]).length?`<h2 style="margin:1.25rem 0 .5rem">Marked answer sheet</h2><p class="sub">Tap a page to open it full size.</p>
+      <div class="evpages">${t.pages.map((src,i)=>`<a href="${esc(src)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="Answer sheet page ${i+1} with corrections" loading="lazy"></a>`).join("")}</div>`:""}`;
+  document.getElementById("evback").onclick=()=>go("written");
 }
 
 /* ================= families ================= */

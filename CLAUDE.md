@@ -51,6 +51,7 @@ window.PYQ = { version, subject, class, chapters: [{n, t, unit, unitName, unitMa
 ## Written tests (`evaluations.js`)
 - `window.PYQ_EVALS.tests`: holiday written tests marked from photos of her answer sheets (marked in a separate Claude chat). Each test: `{id, student, subject, title, chapters, date, score, total, testPdf, keyPdf, pages:[jpg], questions:[{q, section, marks, max, note}], revise:[...]}`. Marks in 0.5 steps, plain text (no KaTeX).
 - Marked answer-sheet photos: `evaluations/<id>/page<n>.jpg` (public on GitHub Pages; owner agreed). PDFs: `holiday-tests/`.
+- Handwriting & presentation: each test may have `presentation: {good:[], fix:[]}` (shown on its detail screen); `PYQ_EVALS.presentation[<studentEmail>] = {updated, basedOn:[ids], strengths:[], fix:[], progress}` is the running summary shown at the top of the Written list. Update both after every marked test.
 - **Written** tab (student and parent, read-only) appears only when the student on screen has entries; `renderWritten()` in `index.html`. Loaded as `evaluations.js?v=<date>`: bump the date when the file changes.
 
 ## Users and roles

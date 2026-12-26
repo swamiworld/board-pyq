@@ -156,6 +156,10 @@ button{cursor:pointer}
 .evpages{display:grid;gap:.75rem;margin-top:.5rem}
 .evpages a{display:block;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
 .evpages img{display:block;width:100%;height:auto}
+.evpres h3{font-size:1.05rem;margin:.75rem 0 .25rem}
+.evpres h3:first-of-type{margin-top:.25rem}
+.evpres ul{margin:.2rem 0 0;padding-left:1.2rem}
+.evpres li{margin:.25rem 0}
 .att{display:grid;grid-template-columns:1fr auto;gap:.5rem;align-items:center;width:100%;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:.65rem .8rem;margin-bottom:.5rem}
 .att b{font-size:1.1rem}
 .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:.6rem}
@@ -214,7 +218,7 @@ code{font:500 .92em ui-monospace,SFMono-Regular,Consolas,Menlo,monospace;backgro
 <script src="questions_physics.js"></script>
 <script src="questions_chemistry.js"></script>
 <script src="questions_cs.js"></script>
-<script src="evaluations.js?v=2026-12-25"></script>
+<script src="evaluations.js?v=2026-12-26"></script>
 </head>
 <body>
 <div class="wrap" id="app" aria-live="polite"><p class="sub">Loading…</p></div>
@@ -802,11 +806,27 @@ function myEvals(){
 }
 const half = n => { const w=Math.floor(n), h=n-w>=0.25&&n-w<0.75; return (w||!h ? String(w) : "") + (h?"½":""); };
 const evDate = d => d ? fmtDate(new Date(d+"T12:00:00").getTime()) : "";
+// Handwriting & presentation notes: {good|strengths:[...], fix:[...]} shown as two short lists.
+function presHtml(p, goodKey){
+  const good=(p&&p[goodKey])||[], fix=(p&&p.fix)||[];
+  if(!good.length && !fix.length) return "";
+  return `${good.length?`<h3>What works well</h3><ul>${good.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}${fix.length?`<h3>What to fix</h3><ul>${fix.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}`;
+}
+function overallPres(){
+  const all=(window.PYQ_EVALS && window.PYQ_EVALS.presentation)||{};
+  const who=(currentStudent||"").toLowerCase();
+  const k=Object.keys(all).find(e=>e.toLowerCase()===who);
+  return k ? all[k] : null;
+}
 function renderWritten(){
   const list = myEvals();
   const t = view.ev ? list.find(x=>x.id===view.ev) : null;
   if(!t){
+    const op=overallPres(), opBody=op?presHtml(op,"strengths"):"";
     app.innerHTML = headerHtml("Written tests", `${list.length} marked`) +
+      (opBody ? `<div class="panel evpres" style="margin-bottom:1rem"><h2 style="margin:0 0 .25rem">Handwriting &amp; presentation</h2>
+        <p class="sub" style="margin:0">Updated ${esc(evDate(op.updated))}${(op.basedOn||[]).length?` · based on ${esc(op.basedOn.join(", "))}`:""}</p>
+        ${op.progress?`<p style="margin:.5rem 0 0">${esc(op.progress)}</p>`:""}${opBody}</div>` : "") +
       (list.length ? list.map(x=>{ const pct=Math.round(100*x.score/x.total);
         return `<button class="panel evcard" data-ev="${esc(x.id)}"><div class="row" style="justify-content:space-between;align-items:baseline;gap:.5rem;display:flex;flex-wrap:wrap"><b>${esc(x.title)} · ${esc(subjectName(x.subject))}</b><span class="evscore">${half(x.score)} / ${x.total}</span></div>
           <p class="sub" style="margin:.25rem 0 0">${esc(x.chapters||"")}</p><p class="sub" style="margin:.25rem 0 0">${esc(evDate(x.date))} · ${pct}%</p></button>`; }).join("")
@@ -824,6 +844,7 @@ function renderWritten(){
       ${(t.questions||[]).map(q=>`<tr><td><b>${esc(q.q)}</b><br><span class="sub">Sec ${esc(q.section||"")}</span></td><td style="white-space:nowrap"><span class="pill ${q.marks>=q.max?"ok":"bad"}">${half(q.marks)} / ${half(q.max)}</span></td><td>${esc(q.note||"")}</td></tr>`).join("")}
     </tbody></table></div>
     ${(t.revise||[]).length?`<h2 style="margin:1.25rem 0 .5rem">What to revise</h2><div class="panel"><ol class="evrev">${t.revise.map(r=>`<li>${esc(r)}</li>`).join("")}</ol></div>`:""}
+    ${presHtml(t.presentation,"good")?`<h2 style="margin:1.25rem 0 .5rem">Handwriting &amp; presentation</h2><div class="panel evpres">${presHtml(t.presentation,"good")}</div>`:""}
     ${(t.pages||[]).length?`<h2 style="margin:1.25rem 0 .5rem">Marked answer sheet</h2><p class="sub">Tap a page to open it full size.</p>
       <div class="evpages">${t.pages.map((src,i)=>`<a href="${esc(src)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="Answer sheet page ${i+1} with corrections" loading="lazy"></a>`).join("")}</div>`:""}`;
   document.getElementById("evback").onclick=()=>go("written");

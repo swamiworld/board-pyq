@@ -160,6 +160,15 @@ button{cursor:pointer}
 .evpres h3:first-of-type{margin-top:.25rem}
 .evpres ul{margin:.2rem 0 0;padding-left:1.2rem}
 .evpres li{margin:.25rem 0}
+.evstrip{display:flex;align-items:center;gap:.75rem;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;padding:.7rem .9rem;margin-bottom:1rem}
+.evstrip .grow{flex:1;min-width:0}
+.evstrip .grow b{display:block}
+.evstrip .sub{font-size:.85rem}
+.evstrip .go{color:var(--accent);font-weight:700;white-space:nowrap}
+.modal.sheet .panel{max-width:560px;max-height:85vh;overflow:auto;position:relative}
+.modal.sheet .close{position:absolute;top:.6rem;right:.6rem;background:none;border:0;font:inherit;font-size:1.4rem;line-height:1;color:var(--muted);cursor:pointer;padding:.3rem .5rem;min-height:0}
+.modal.sheet h2{margin:0 2rem .25rem 0}
+@media (max-width:600px){ .modal.sheet{align-items:flex-end;padding:0} .modal.sheet .panel{max-width:none;max-height:92vh;border-radius:18px 18px 0 0;border-bottom:0} }
 .att{display:grid;grid-template-columns:1fr auto;gap:.5rem;align-items:center;width:100%;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:.65rem .8rem;margin-bottom:.5rem}
 .att b{font-size:1.1rem}
 .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:.6rem}
@@ -818,20 +827,35 @@ function overallPres(){
   const k=Object.keys(all).find(e=>e.toLowerCase()===who);
   return k ? all[k] : null;
 }
+// Summary in a dialog (bottom sheet on phones): closes on the X, Esc or a tap outside; focus goes back to the strip.
+function presModal(op, body, opener){
+  const host=document.getElementById("overlay");
+  host.innerHTML = `<div class="modal sheet" role="dialog" aria-modal="true" aria-labelledby="prestitle"><div class="panel evpres">
+    <button class="close" id="presclose" aria-label="Close">×</button>
+    <h2 id="prestitle">Handwriting &amp; presentation</h2>
+    <p class="sub" style="margin:0">Updated ${esc(evDate(op.updated))}${(op.basedOn||[]).length?` · based on ${esc(op.basedOn.join(", "))}`:""}</p>
+    ${op.progress?`<p style="margin:.5rem 0 0">${esc(op.progress)}</p>`:""}${body}</div></div>`;
+  const close=()=>{ host.innerHTML=""; document.removeEventListener("keydown", onKey); if(opener) opener.focus(); };
+  const onKey=e=>{ if(e.key==="Escape") close(); };
+  document.addEventListener("keydown", onKey);
+  document.getElementById("presclose").onclick=close;
+  host.querySelector(".modal").onclick=e=>{ if(e.target===e.currentTarget) close(); };
+  document.getElementById("presclose").focus();
+}
 function renderWritten(){
   const list = myEvals();
   const t = view.ev ? list.find(x=>x.id===view.ev) : null;
   if(!t){
     const op=overallPres(), opBody=op?presHtml(op,"strengths"):"";
+    const nGood=op?(op.strengths||[]).length:0, nFix=op?(op.fix||[]).length:0;
     app.innerHTML = headerHtml("Written tests", `${list.length} marked`) +
-      (opBody ? `<div class="panel evpres" style="margin-bottom:1rem"><h2 style="margin:0 0 .25rem">Handwriting &amp; presentation</h2>
-        <p class="sub" style="margin:0">Updated ${esc(evDate(op.updated))}${(op.basedOn||[]).length?` · based on ${esc(op.basedOn.join(", "))}`:""}</p>
-        ${op.progress?`<p style="margin:.5rem 0 0">${esc(op.progress)}</p>`:""}${opBody}</div>` : "") +
+      (opBody ? `<button class="panel evstrip" id="evpres" aria-haspopup="dialog"><span class="grow"><b>Handwriting &amp; presentation</b><span class="sub">Updated ${esc(evDate(op.updated))}${nGood?` · ${nGood} strength${nGood===1?"":"s"}`:""}${nFix?` · ${nFix} to fix`:""}</span></span><span class="go">View ›</span></button>` : "") +
       (list.length ? list.map(x=>{ const pct=Math.round(100*x.score/x.total);
         return `<button class="panel evcard" data-ev="${esc(x.id)}"><div class="row" style="justify-content:space-between;align-items:baseline;gap:.5rem;display:flex;flex-wrap:wrap"><b>${esc(x.title)} · ${esc(subjectName(x.subject))}</b><span class="evscore">${half(x.score)} / ${x.total}</span></div>
           <p class="sub" style="margin:.25rem 0 0">${esc(x.chapters||"")}</p><p class="sub" style="margin:.25rem 0 0">${esc(evDate(x.date))} · ${pct}%</p></button>`; }).join("")
         : `<p class="panel">No written tests marked yet.</p>`);
     app.querySelectorAll("[data-ev]").forEach(b=>b.onclick=()=>go("written",{ev:b.dataset.ev}));
+    const ps=document.getElementById("evpres"); if(ps) ps.onclick=()=>presModal(op, opBody, ps);
     return;
   }
   const pct=Math.round(100*t.score/t.total);

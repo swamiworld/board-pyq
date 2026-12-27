@@ -2,27 +2,28 @@
 // One entry per marked test. Images live in evaluations/<id>/; PDFs in holiday-tests/.
 // marks/max are numbers (0.5 steps). Text is plain text (no KaTeX); shown through esc().
 window.PYQ_EVALS = {
-  version: "2026-12-26",
+  version: "2026-12-27",
   presentation: {
     "dharshiniworld@gmail.com": {
-      updated: "2026-12-26",
-      basedOn: ["M1", "C3"],
+      updated: "2026-12-27",
+      basedOn: ["M1", "C3", "M4"],
       strengths: [
         "Neat, consistent handwriting; pages look organised.",
-        "Clear structure: section headings underlined, questions numbered, Maths answers boxed.",
+        "Clear structure: section headings underlined, questions numbered, answers boxed.",
         "Key terms underlined, which is what examiners scan for.",
-        "Mechanisms and diagrams laid out step by step.",
+        "Diagrams and graphs done well: mechanisms step by step; LPP graphs with scale, labelled lines and circled corner points.",
+        "Rough work now kept in a separate column (improved in M4).",
         "Cancelled work crossed out cleanly with a single line."
       ],
       fix: [
+        "Re-read the question before the final step (M4: Q7 and Q9 objective functions swapped).",
+        "Write each answer under its own question (M4: Q11's answer box sits next to Q12).",
         "Chemical formulas with correct capitals: CH₃, NaOH, OH (not Ch₃, Naoh).",
         "Benzene rings: regular hexagon with alternating double bonds or a circle.",
         "Letters and digits that look alike (n/h, r/v, 0/6): write them distinctly.",
-        "Keep rough work in a narrow column on the right, not inside the answer.",
-        "Leave one blank line between questions; box the final answer in every subject.",
-        "Label OR choices clearly, e.g. '12 (b) OR', and spell named reactions exactly."
+        "Leave one blank line between questions; define events in words in probability; label OR choices clearly, e.g. '12 (b) OR'."
       ],
-      progress: "Two tests so far (M1, C3). Strengths are the same in both. Focus this week: formula capitals and benzene rings (Chemistry), rough-work column (Maths)."
+      progress: "Three tests (M1, C3, M4). Improved: rough work is now in a separate column. Still to work on: reading the question again before the final step, and Chemistry formula capitals and benzene rings (check in the next Chemistry test)."
     }
   },
   tests: [
@@ -142,6 +143,103 @@ window.PYQ_EVALS = {
         "Electron-withdrawing groups at o/p ACTIVATE haloarenes for nucleophilic substitution (Q7a).",
         "In identify-the-compound questions, start from the molecular formula: C₂H₆O is ethanol or dimethyl ether (Q12a).",
         "In hydroboration–oxidation, write the trialkylborane step: 3CH₃CH=CH₂ + BH₃ → (CH₃CH₂CH₂)₃B, then H₂O₂/OH⁻ (Q12b)."
+      ]
+    },
+    {
+      "id": "M4",
+      "student": "dharshiniworld@gmail.com",
+      "subject": "maths",
+      "title": "Day 6 · Test M4",
+      "chapters": "10. Vector Algebra, 11. Three-Dimensional Geometry, 12. Linear Programming, 13. Probability",
+      "date": "2026-12-27",
+      "score": 25.5,
+      "total": 30,
+      "testPdf": "holiday-tests/Day6_M4_test.pdf",
+      "keyPdf": "holiday-tests/Day6_M4_key.pdf",
+      "pages": [
+        "evaluations/M4/page1.jpg",
+        "evaluations/M4/page2.jpg",
+        "evaluations/M4/page3.jpg",
+        "evaluations/M4/page4.jpg",
+        "evaluations/M4/page5.jpg",
+        "evaluations/M4/page6.jpg"
+      ],
+      "presentation": {
+        "good": [
+          "Rough work kept in a separate column on the right of page 1: last time's advice followed.",
+          "Answers boxed; vector and Cartesian forms both written and boxed.",
+          "Graphs on graph paper with the scale stated, lines labelled with their equations, corner points circled and the feasible region labelled."
+        ],
+        "fix": [
+          "Re-read the question before the last step: the objective functions of Q7 and Q9 got swapped.",
+          "Write each answer under its own question: Q11's '21/23' box sits next to Q12(b).",
+          "Define events in words at the start of probability questions (Q11).",
+          "Q11 working has many over-writes; cross out once and rewrite neatly."
+        ]
+      },
+      "questions": [
+        {
+          "q": "1–6",
+          "section": "A",
+          "marks": 6,
+          "max": 6,
+          "note": "All correct."
+        },
+        {
+          "q": "7",
+          "section": "B",
+          "marks": 2,
+          "max": 2,
+          "note": "Lines, shading and corner points (0, 20), (15, 0), (3, 8) are correct. Note: Q7's Z is 18x + 10y; you wrote and evaluated 6x + 3y (Q9's). Only the corner points were asked, so no marks lost."
+        },
+        {
+          "q": "8",
+          "section": "B",
+          "marks": 2,
+          "max": 2,
+          "note": "Correct: direction ratios a, 1, c and point (b, 0, d)."
+        },
+        {
+          "q": "9",
+          "section": "C",
+          "marks": 1.5,
+          "max": 3,
+          "note": "Lines and feasible region are right. Corner points are wrong: 4x+y=80 and 3x+2y=150 give 5x = 10, so x = 2 (you wrote 5), point (2, 72); the others are (15, 20) and (40, 15). You also evaluated Q7's Z = 18x + 10y; Q9 is Z = 6x + 3y. Max Z = 285 at (40, 15)."
+        },
+        {
+          "q": "10 (b)",
+          "section": "C",
+          "marks": 3,
+          "max": 3,
+          "note": "Correct: BC = 3ĵ + 4k̂, vector and Cartesian equations."
+        },
+        {
+          "q": "11 (a)",
+          "section": "D",
+          "marks": 2,
+          "max": 5,
+          "note": "Bayes' formula is written correctly, but P(correct | knows) must be 1: if he knows the answer, he is right for sure. You worked out 7/9 instead, so the answer 21/23 is wrong. Correct: P(knows | correct) = (3/5 · 1) / (3/5 · 1 + 2/5 · 1/3) = 9/11. Events were not defined in words."
+        },
+        {
+          "q": "12 (b)",
+          "section": "D",
+          "marks": 5,
+          "max": 5,
+          "note": "Correct: b₁ × b₂ = 24î + 36ĵ + 72k̂ ∥ 2î + 3ĵ + 6k̂; vector and Cartesian equations right."
+        },
+        {
+          "q": "13",
+          "section": "E",
+          "marks": 4,
+          "max": 4,
+          "note": "(i) figure, (ii) AC = 4a − 2b, BC = 5a − 3b, (iii)(a) θ = π/3 and |a × b| = √3: all correct."
+        }
+      ],
+      "revise": [
+        "Bayes' theorem: if the student knows the answer, P(correct | knows) = 1. Define events A, B, E in words first (Q11).",
+        "LPP: find every corner point by solving the two equations algebraically, then check it on the graph (Q9).",
+        "Re-read the objective function before evaluating corner points (Q7/Q9 got swapped).",
+        "Double-check simple arithmetic: 5x = 10 gives x = 2 (Q9)."
       ]
     }
   ]

@@ -204,7 +204,7 @@ window.PYQ_EVALS = {
           "section": "C",
           "marks": 1.5,
           "max": 3,
-          "note": "Lines and feasible region are right. Corner points are wrong: 4x+y=80 and 3x+2y=150 give 5x = 10, so x = 2 (you wrote 5), point (2, 72); the others are (15, 20) and (40, 15). You also evaluated Q7's Z = 18x + 10y; Q9 is Z = 6x + 3y. Max Z = 285 at (40, 15)."
+          "note": "Lines and feasible region are right, but Q7 and Q9 got mixed up: Q7's numbers (x = 5, the point (15, …)) and Q7's Z = 18x + 10y were used here. Q9's corner points are (2, 72), (15, 20) and (40, 15), from solving each pair of lines; Z = 6x + 3y gives max Z = 285 at (40, 15)."
         },
         {
           "q": "10 (b)",
@@ -238,8 +238,7 @@ window.PYQ_EVALS = {
       "revise": [
         "Bayes' theorem: if the student knows the answer, P(correct | knows) = 1. Define events A, B, E in words first (Q11).",
         "LPP: find every corner point by solving the two equations algebraically, then check it on the graph (Q9).",
-        "Re-read the objective function before evaluating corner points (Q7/Q9 got swapped).",
-        "Double-check simple arithmetic: 5x = 10 gives x = 2 (Q9)."
+        "When two questions are alike (Q7 and Q9 are both LPP), re-read each question's own constraints and objective before solving; values and Z from Q7 were carried into Q9."
       ]
     }
   ]

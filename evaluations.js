@@ -2,28 +2,28 @@
 // One entry per marked test. Images live in evaluations/<id>/; PDFs in holiday-tests/.
 // marks/max are numbers (0.5 steps). Text is plain text (no KaTeX); shown through esc().
 window.PYQ_EVALS = {
-  version: "2026-12-27",
+  version: "2027-01-01",
   presentation: {
     "dharshiniworld@gmail.com": {
-      updated: "2026-12-27",
-      basedOn: ["M1", "C3", "M4"],
+      updated: "2027-01-01",
+      basedOn: ["M1", "C3", "M4", "P6"],
       strengths: [
         "Neat, consistent handwriting; pages look organised.",
         "Clear structure: section headings underlined, questions numbered, answers boxed.",
-        "Key terms underlined, which is what examiners scan for.",
-        "Diagrams and graphs done well: mechanisms step by step; LPP graphs with scale, labelled lines and circled corner points.",
-        "Rough work now kept in a separate column (improved in M4).",
+        "Derivations set out step by step with numbered equations (P6 Q13, Q17).",
+        "Diagrams and graphs done well: mechanisms, LPP graphs, and labelled ray diagrams for the slab and mirror.",
+        "Rough work kept in a separate column (since M4).",
         "Cancelled work crossed out cleanly with a single line."
       ],
       fix: [
-        "Re-read the question before the final step (M4: Q7 and Q9 objective functions swapped).",
-        "Write each answer under its own question (M4: Q11's answer box sits next to Q12).",
-        "Chemical formulas with correct capitals: CH₃, NaOH, OH (not Ch₃, Naoh).",
-        "Benzene rings: regular hexagon with alternating double bonds or a circle.",
-        "Letters and digits that look alike (n/h, r/v, 0/6): write them distinctly.",
-        "Leave one blank line between questions; define events in words in probability; label OR choices clearly, e.g. '12 (b) OR'."
+        "Re-read the question before the final step, and use its own symbols (M4 Q7/Q9; P6 Q13).",
+        "Answer every part: P6 had a blank 1-marker and unattempted case-study parts. Plan time so no marks are left unclaimed.",
+        "Draw lens diagrams with a ruler and label f, u, v and images (P6 Q11, Q14).",
+        "Write each answer under its own question; keep the rough column tidy.",
+        "Chemical formulas with correct capitals (CH₃, NaOH) and regular benzene rings (from C3; check in the next Chemistry test).",
+        "Leave one blank line between questions; define events in words in probability."
       ],
-      progress: "Three tests (M1, C3, M4). Improved: rough work is now in a separate column. Still to work on: reading the question again before the final step, and Chemistry formula capitals and benzene rings (check in the next Chemistry test)."
+      progress: "Four tests (M1, C3, M4, P6). Rough-work column is now a habit. New in P6: incomplete questions (Q11, Q14, Q16) point to time pressure on a 35-mark paper. Practise doing the 1-mark and case-study parts first."
     }
   },
   tests: [
@@ -239,6 +239,120 @@ window.PYQ_EVALS = {
         "Bayes' theorem: if the student knows the answer, P(correct | knows) = 1. Define events A, B, E in words first (Q11).",
         "LPP: find every corner point by solving the two equations algebraically, then check it on the graph (Q9).",
         "When two questions are alike (Q7 and Q9 are both LPP), re-read each question's own constraints and objective before solving; values and Z from Q7 were carried into Q9."
+      ]
+    },
+    {
+      "id": "P6",
+      "student": "dharshiniworld@gmail.com",
+      "subject": "physics",
+      "title": "Test P6 (Ray Optics)",
+      "chapters": "9. Ray Optics and Optical Instruments",
+      "date": "2027-01-01",
+      "score": 23,
+      "total": 35,
+      "testPdf": "holiday-tests/Extra_P6_test.pdf",
+      "keyPdf": "holiday-tests/Extra_P6_key.pdf",
+      "pages": [
+        "evaluations/P6/page1.jpg",
+        "evaluations/P6/page2.jpg",
+        "evaluations/P6/page3.jpg",
+        "evaluations/P6/page4.jpg",
+        "evaluations/P6/page5.jpg",
+        "evaluations/P6/page6.jpg",
+        "evaluations/P6/page7.jpg"
+      ],
+      "presentation": {
+        "good": [
+          "Labelled ray diagrams for the glass slab (Q13) and the concave mirror (Q17), with angles and distances marked.",
+          "Derivations set out step by step with numbered equations and the final result boxed.",
+          "Rough work kept in a separate column on page 1."
+        ],
+        "fix": [
+          "Use the question's own symbols: in Q13 the question calls the thickness d; she used d for the shift.",
+          "Lens diagrams (Q11, Q14) drawn freehand and unlabelled: use a ruler and mark f, u, v and the images.",
+          "Q2 left blank and Q16 (i)–(iii) not attempted: answer every 1-mark part (no negative marking) and keep time for the case study.",
+          "Rough column on page 1 is crowded with over-writing; cross out once and keep it tidy."
+        ]
+      },
+      "questions": [
+        {
+          "q": "1–8",
+          "section": "A",
+          "marks": 6,
+          "max": 8,
+          "note": "Q1, 3, 4, 5, 6, 8 correct. Q2 not answered: (B) R/2 (the reflected wave converges to the focus, R/2). Q7 wrong: (D), because a lens's power decreases in water and f also depends on the refractive indices."
+        },
+        {
+          "q": "9",
+          "section": "B",
+          "marks": 1.5,
+          "max": 2,
+          "note": "Formula, R₁ = 17, R₂ = −17 and the substitution are right, but 1.5/1.33 − 1 = 0.128, not 0.75. So f = 66.5 cm, not 11.33 cm."
+        },
+        {
+          "q": "10 (a)",
+          "section": "B",
+          "marks": 1.5,
+          "max": 2,
+          "note": "m = f/(f + |u|) < 1, so the image is diminished: correct. Not shown: v = |u|f/(|u| + f) < f, which proves the image lies between pole and focus."
+        },
+        {
+          "q": "11",
+          "section": "B",
+          "marks": 0,
+          "max": 2,
+          "note": "Only a diagram. Solution: 1/v − 1/u = 1/f with u = +10 cm (virtual object), f = −15 cm gives v = +30 cm. Shift OO′ = 30 − 10 = 20 cm, away from the lens."
+        },
+        {
+          "q": "12",
+          "section": "C",
+          "marks": 2,
+          "max": 3,
+          "note": "(a) Wrong: the width of the beam increases in water. (b) Straw appears bent, refraction away from the normal: correct. (c) Optical fibre with total internal reflection: correct."
+        },
+        {
+          "q": "13",
+          "section": "C",
+          "marks": 3,
+          "max": 3,
+          "note": "Diagram, lateral shift = t sin(i − r)/cos r, minimum at normal incidence: all correct. Use the question's symbols (d is the thickness in the question)."
+        },
+        {
+          "q": "14",
+          "section": "C",
+          "marks": 0.5,
+          "max": 3,
+          "note": "Diagram partly right (½). The first image forms 147 − 144 = 3 cm from L₂, so u₂ = −3 cm, not 144 cm. v₂ = −6 cm: final image 6 cm from L₂ (virtual). m = 144(−1/6 − 1/6) = −48. Magnification was not calculated."
+        },
+        {
+          "q": "15",
+          "section": "C",
+          "marks": 2.5,
+          "max": 3,
+          "note": "(a) u = −15 cm, v = −30 cm: correct. (b) 'Yes' is right, but the reason is wrong: the rest of the surface is still a mirror and forms the same image, only less bright. It does not become a lens."
+        },
+        {
+          "q": "16",
+          "section": "D",
+          "marks": 1,
+          "max": 4,
+          "note": "(iv)(b) f = −15 cm correct. (i), (ii), (iii) not attempted: (A) √(D(D − 4f)); (D) enlarged, reduced; (B) 18.75 cm using f = (D² − d²)/4D."
+        },
+        {
+          "q": "17 (b)",
+          "section": "E",
+          "marks": 5,
+          "max": 5,
+          "note": "Ray diagram, mirror formula from similar triangles, and f = −20 cm: all correct."
+        }
+      ],
+      "revise": [
+        "Lens in a liquid: use n_glass/n_liquid − 1 and calculate it carefully (1.5/1.33 − 1 = 0.128) (Q9, Q7).",
+        "Virtual object for a lens: u is positive (Q11). Practise converging-beam problems.",
+        "Telescope not in normal adjustment: u₂ = L − f₁, then the lens formula for the eyepiece (Q14).",
+        "Displacement method: d = √(D(D − 4f)), f = (D² − d²)/4D; two positions only if D > 4f (Q16).",
+        "A beam entering water bends towards the normal, so its width increases (Q12a).",
+        "Time: Q11, Q14 and Q16 were left incomplete. Do the 1-mark parts and the case study first if time is short."
       ]
     }
   ]
